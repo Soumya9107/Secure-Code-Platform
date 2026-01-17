@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Code Platform - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ Secure Code Gen & Audit Platform</h1>
+            <div class="status-bar">
+                <span class="status-item">Status: <span class="online">● Online</span></span>
+                <span class="status-item">Network: <span class="network">Local Simulation</span></span>
+                <span class="status-item">Block: <span id="blockNumber">12845</span></span>
+            </div>
+        </header>
+
+        <main>
+            <!-- SECTION 1: REGISTRY -->
+            <section class="card">
+                <h2>1. Specification Registry</h2>
+                <div class="form-group">
+                    <label>Contract Name:</label>
+                    <input type="text" id="specName" value="SecureToken" disabled>
+                </div>
+                <div class="chk-group">
+                    <label><input type="checkbox" checked disabled> Access Control</label>
+                    <label><input type="checkbox" checked disabled> Reentrancy Guard</label>
+                    <label><input type="checkbox" disabled> Upgradeable</label>
+                </div>
+                <button class="btn secondary" disabled>Spec Registered (ID: 1)</button>
+            </section>
+
+            <!-- SECTION 2: GENERATION -->
+            <section class="card">
+                <h2>2. Code Generator</h2>
+                <div class="code-window">
+                    <div class="window-header">Generated Solidity Code</div>
+                    <pre><code id="generatedCode">Waiting for generation...</code></pre>
+                </div>
+                <button class="btn primary" onclick="generateCode()">Generate Contract</button>
+            </section>
+
+            <!-- SECTION 3: ANALYSIS -->
+            <section class="card">
+                <h2>3. Vulnerability Audit</h2>
+                <div id="auditResults" class="hidden">
+                    <div class="alert warning">
+                        <strong>⚠️ Vulnerability Detected</strong>
+                        <p>Type: Reentrancy (High)</p>
+                        <p>Location: `withdraw()`</p>
+                        <p>Reason: State write without `nonReentrant` modifier.</p>
+                    </div>
+                </div>
+                <button class="btn primary" onclick="startAudit()">Run Auditor Agent</button>
+            </section>
+
+            <!-- SECTION 4: FIX & EXPLOIT -->
+            <section class="card row">
+                <div class="col">
+                    <h2>4. Auto-Fix</h2>
+                    <pre><code id="fixCode">Waiting for audit...</code></pre>
+                    <button class="btn success" onclick="applyFix()">Apply Fix</button>
+                </div>
+                <div class="col">
+                    <h2>5. Adversary Simulation</h2>
+                    <div id="simulationLog" class="log-box">
+                        <p class="log-entry">> Simulation Engine Ready...</p>
+                    </div>
+                    <button class="btn danger" onclick="runAttack()">Simulate Attack</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
